@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Office Escape — Побег из офиса</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Обёртка игры: содержит canvas и все экраны/оверлеи -->
+  <div id="game-wrapper">
+
+    <!-- Верхний HUD: полоса стресса, таймер, счёт, бонус, dash -->
+    <div id="hud">
+      <div id="hud-top-row">
+        <div id="stress-container" title="Уровень стресса">
+          <div id="stress-label">STRESS</div>
+          <div id="stress-bar-bg">
+            <div id="stress-bar-fill"></div>
+          </div>
+        </div>
+        <div id="timer-box">⏱ <span id="timer-value">0</span>с</div>
+        <div id="score-box">⭐ <span id="score-value">0</span></div>
+      </div>
+      <div id="hud-bottom-row">
+        <div id="buff-box">Бонус: <span id="buff-value">—</span></div>
+        <div id="dash-box">Dash: <span id="dash-value">готов</span></div>
+        <div id="record-box">Рекорд: <span id="record-value">0</span></div>
+      </div>
+    </div>
+
+    <!-- Игровой canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Всплывающая фраза при столкновении с врагом -->
+    <div id="phrase-toast"></div>
+
+    <!-- Стартовый экран -->
+    <div id="screen-start" class="screen">
+      <h1>🏢 OFFICE ESCAPE</h1>
+      <p class="subtitle">Рабочий день окончен. Добеги до лифта, пока тебя не поймали дедлайны, HR и бесконечные созвоны.</p>
+      <button id="btn-start" class="game-btn">▶ START</button>
+      <div class="rules-box">
+        <p><b>Управление (ПК):</b> WASD / стрелки — движение, SPACE — рывок, P — пауза, R — рестарт.</p>
+        <p><b>Управление (телефон):</b> кнопки направления слева, кнопка DASH справа.</p>
+        <p>Не дай Stress Level дойти до 100 и добеги до зелёного выхода!</p>
+      </div>
+      <div id="start-record">Текущий рекорд: <span id="start-record-value">0</span></div>
+    </div>
+
+    <!-- Экран паузы -->
+    <div id="screen-pause" class="screen hidden">
+      <h1>⏸ ПАУЗА</h1>
+      <button id="btn-resume" class="game-btn">▶ Продолжить</button>
+      <button id="btn-restart-from-pause" class="game-btn secondary">↺ Рестарт</button>
+    </div>
+
+    <!-- Экран победы -->
+    <div id="screen-victory" class="screen hidden">
+      <h1>🎉 ПОБЕГ УДАЛСЯ!</h1>
+      <p id="victory-stats" class="subtitle"></p>
+      <button id="btn-restart-victory" class="game-btn">↺ Ещё раз</button>
+    </div>
+
+    <!-- Экран поражения -->
+    <div id="screen-gameover" class="screen hidden">
+      <h1>💀 ВЫГОРАНИЕ</h1>
+      <p id="gameover-stats" class="subtitle"></p>
+      <button id="btn-restart-gameover" class="game-btn">↺ Попробовать снова</button>
+    </div>
+
+    <!-- Мобильные элементы управления (левый/правый нижние углы) -->
+    <div id="mobile-controls">
+      <div id="dpad">
+        <button id="btn-up" class="dpad-btn" aria-label="Вверх">▲</button>
+        <button id="btn-left" class="dpad-btn" aria-label="Влево">◀</button>
+        <button id="btn-right" class="dpad-btn" aria-label="Вправо">▶</button>
+        <button id="btn-down" class="dpad-btn" aria-label="Вниз">▼</button>
+      </div>
+      <button id="btn-dash-mobile" aria-label="Dash">DASH</button>
+    </div>
+
+  </div>
+
+<script src="game.js"></script>
+</body>
+</html>

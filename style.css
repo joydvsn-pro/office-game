@@ -1,0 +1,372 @@
+/* =========================================================
+   OFFICE ESCAPE — стили
+   Подход: Mobile First. Базовые стили — под телефон,
+   затем media query (min-width: 768px) добавляет/меняет
+   стили под ноутбук/десктоп.
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;              /* никакого скролла страницы */
+  overscroll-behavior: none;
+  background: #14161c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  touch-action: none;            /* запрещаем жесты браузера (зум, скролл) */
+  user-select: none;
+}
+
+#game-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0d0f13;
+  touch-action: none;
+}
+
+/* ---------- CANVAS ---------- */
+#game-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  background: #d8d3c4;
+  touch-action: none;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* =========================================================
+   HUD (верхняя панель)
+   ========================================================= */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 8px 10px 6px 10px;
+  background: linear-gradient(to bottom, rgba(10,10,14,0.85), rgba(10,10,14,0));
+  pointer-events: none;
+  font-size: 13px;
+  color: #fff;
+}
+
+#hud-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#stress-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#stress-label {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: #ffce54;
+  white-space: nowrap;
+}
+
+#stress-bar-bg {
+  flex: 1;
+  height: 16px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+#stress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4caf50, #ffca28, #f4511e);
+  transition: width 0.15s linear;
+  border-radius: 8px 0 0 8px;
+}
+
+#timer-box, #score-box {
+  white-space: nowrap;
+  font-weight: 600;
+  background: rgba(0,0,0,0.35);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+#hud-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  gap: 6px;
+}
+
+#buff-box, #dash-box, #record-box {
+  background: rgba(0,0,0,0.3);
+  padding: 3px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+#dash-value.ready { color: #69f0ae; }
+#dash-value.cooling { color: #ff8a65; }
+
+/* =========================================================
+   Фраза-тост при столкновении
+   ========================================================= */
+#phrase-toast {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translate(-50%, -10px);
+  z-index: 25;
+  background: #fff;
+  color: #222;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border-bottom-left-radius: 2px;
+  font-weight: 700;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: 80vw;
+  text-align: center;
+}
+
+#phrase-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   Экраны (старт / пауза / победа / поражение)
+   ========================================================= */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 30%, #26293a 0%, #0e0f16 100%);
+  color: #fff;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.screen h1 {
+  font-size: 28px;
+  margin: 0 0 10px 0;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.screen .subtitle {
+  font-size: 14px;
+  max-width: 480px;
+  line-height: 1.5;
+  color: #cfd3e0;
+  margin: 0 0 18px 0;
+}
+
+.game-btn {
+  font-size: 17px;
+  font-weight: 700;
+  padding: 14px 34px;
+  margin: 6px 4px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffd54f, #ffb300);
+  color: #2a2200;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #c98a00, 0 8px 14px rgba(0,0,0,0.4);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  touch-action: manipulation;
+}
+
+.game-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #c98a00, 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.game-btn.secondary {
+  background: linear-gradient(180deg, #90a4ae, #607d8b);
+  color: #fff;
+  box-shadow: 0 6px 0 #37474f, 0 8px 14px rgba(0,0,0,0.4);
+}
+
+.game-btn.secondary:active {
+  box-shadow: 0 2px 0 #37474f, 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.rules-box {
+  margin-top: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  color: #d5d9e5;
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+#start-record, #victory-stats, #gameover-stats {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #ffd54f;
+  font-weight: 600;
+}
+
+/* =========================================================
+   Мобильное управление
+   ========================================================= */
+#mobile-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none; /* контейнер прозрачен для кликов, кроме кнопок */
+  display: block;
+}
+
+#dpad {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+}
+
+.dpad-btn {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  border-radius: 16px;
+  border: 2px solid rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.22);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+  backdrop-filter: blur(2px);
+}
+
+.dpad-btn:active,
+.dpad-btn.active-touch {
+  background: rgba(255, 213, 79, 0.55);
+  border-color: #ffd54f;
+}
+
+#btn-up    { left: 73px; top: 0; }
+#btn-left  { left: 0;    top: 73px; }
+#btn-right { left: 146px;top: 73px; }
+#btn-down  { left: 73px; top: 146px; }
+
+#btn-dash-mobile {
+  position: absolute;
+  right: 20px;
+  bottom: 30px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.6);
+  background: rgba(244, 81, 30, 0.55);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  pointer-events: auto;
+  touch-action: none;
+  backdrop-filter: blur(2px);
+}
+
+#btn-dash-mobile:active,
+#btn-dash-mobile.active-touch {
+  background: rgba(255, 112, 67, 0.85);
+  border-color: #fff;
+}
+
+#btn-dash-mobile.on-cooldown {
+  opacity: 0.4;
+}
+
+/* Скрыть мобильные кнопки на широких экранах (десктоп) */
+@media (min-width: 768px) {
+  #mobile-controls {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Адаптация HUD и экранов под десктоп/ноутбук (>= 768px)
+   ========================================================= */
+@media (min-width: 768px) {
+  #hud {
+    padding: 14px 22px 10px 22px;
+    font-size: 15px;
+  }
+
+  #stress-label { font-size: 13px; }
+
+  #stress-bar-bg { height: 20px; }
+
+  #hud-bottom-row { font-size: 13px; }
+
+  .screen h1 { font-size: 40px; }
+  .screen .subtitle { font-size: 16px; max-width: 560px; }
+  .rules-box { font-size: 14px; max-width: 560px; }
+
+  .game-btn { font-size: 19px; padding: 15px 42px; }
+
+  #phrase-toast { font-size: 15px; top: 14%; }
+}
+
+/* Небольшие экраны (совсем узкие телефоны) — чуть уменьшаем HUD */
+@media (max-width: 360px) {
+  #hud { font-size: 11px; padding: 6px 6px 4px 6px; }
+  #stress-label { font-size: 9px; }
+  .dpad-btn { width: 64px; height: 64px; font-size: 22px; }
+  #dpad { width: 192px; height: 192px; }
+  #btn-up { left: 64px; }
+  #btn-left { top: 64px; }
+  #btn-right { left: 128px; top: 64px; }
+  #btn-down { left: 64px; top: 128px; }
+  #btn-dash-mobile { width: 76px; height: 76px; font-size: 13px; }
+}
+
+/* Ландшафтная ориентация на телефоне — прижимаем HUD компактнее */
+@media (max-height: 420px) and (orientation: landscape) {
+  #hud { font-size: 10px; padding: 4px 8px; }
+  #stress-bar-bg { height: 12px; }
+  .dpad-btn { width: 58px; height: 58px; }
+  #dpad { width: 174px; height: 174px; left: 8px; bottom: 8px; }
+  #btn-up { left: 58px; }
+  #btn-left { top: 58px; }
+  #btn-right { left: 116px; top: 58px; }
+  #btn-down { left: 58px; top: 116px; }
+  #btn-dash-mobile { width: 64px; height: 64px; bottom: 10px; right: 10px; font-size: 11px; }
+}
